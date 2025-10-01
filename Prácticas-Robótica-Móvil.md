@@ -3,4 +3,4 @@ El objetivo de esta práctica es implementar la lógica de un algoritmo de naveg
 
 ## APIs
 - Frequency API: Utilizada para regular la frecuencia de ejecución del programa con un número de Hz específicos.
-- HAL API: 
+- HAL API: Contiene las funcionws que envían y reciben información del Hardware (Gazebo).
