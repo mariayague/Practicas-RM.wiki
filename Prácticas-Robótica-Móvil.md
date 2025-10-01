@@ -20,5 +20,5 @@ En este ejercicio he optado por emplear un movimiento en espiral. Para conseguir
 
 * FORWARD:
 
-[![Implementación aspiradora](preview.gif)](https://github.com/mariayague/Practicas-RM/raw/main/implementacion_aspiradora.mp4)
+[![Implementación aspiradora](preview.gif)](https://youtu.be/DfzYj5hAI4A)
 
