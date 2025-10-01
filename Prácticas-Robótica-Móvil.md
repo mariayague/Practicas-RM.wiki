@@ -19,4 +19,6 @@ En este ejercicio he optado por emplear un movimiento en espiral. Para conseguir
 * TURN: El robot gira para que al volver a hacer la espiral no impacte de nuevo.
 
 * FORWARD:
-![alt](https://github.com/mariayague/Practicas-RM/blob/main/implementacion_aspiradora.mp4)
+
+[![Implementación aspiradora](preview.gif)](https://github.com/mariayague/Practicas-RM/raw/main/implementacion_aspiradora.mp4)
+
