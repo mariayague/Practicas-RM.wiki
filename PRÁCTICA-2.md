@@ -8,7 +8,7 @@ El objetivo de esta práctica es diseñar un PID de manera que un coche de Formu
 * cv: procesamiento de imágenes y visión. Se encarga de convertir espacios de color, aplicar filtros, crear máscaras y dibujar elementos en las imágenes.
 
 ## Detalles de la práctica
-He implementado dos controladores PD, uno para las curvas y otro par las rectas ya que el coche debe comportarse de manera diferente. De esta manera se consigue que en las rectas se estabilice más, pudiendo alcanzar velocidades más altas y en las curvas va más lento para poder controlar mejor las oscilaciones.
+Se implementan dos controladores PD, uno para las curvas y otro par las rectas ya que el coche debe comportarse de manera diferente. De esta manera se consigue que en las rectas se estabilice más, pudiendo alcanzar velocidades más altas y en las curvas va más lento para poder controlar mejor las oscilaciones.
 
 ## Algoritmo
 ### Filtrado del color rojo
@@ -19,11 +19,11 @@ Detecta los píxeles rojos de la linea que debe seguir. Para esto, se convierte 
 
 A diferencia del modelo RGB, donde los tres canales (rojo, verde y azul) dependen mucho de la luz, en HSV el tono del color (H) se mantiene más estable aunque cambie la iluminación. Por eso, HSV es mejor para detectar colores en aplicaciones de visión artificial, como el seguimiento de líneas o el reconocimiento de objetos.
 
-He aplicado dos rangos de color para poder abarcar todo el espectro del color rojo ya que este se encuentra en ambos extremos del rango de la matriz H en HSV.
+Se aplican dos rangos de color para poder abarcar todo el espectro del color rojo ya que este se encuentra en ambos extremos del rango de la matriz H en HSV.
 
 <img width="550" height="304" alt="HSV-color-space-and-RGB-color-transformation" src="https://github.com/user-attachments/assets/2e55a914-8ac9-4fa3-8434-838fb1b19fb9" />
 
-Después de transformarlas a HSV, saco dos máscaras que se combinan mediante una operación OR y les aplico operaciones de dilatación y erosión con el fin de eliminar ruido y que la detección sea mejor y más precisa.
+Después de transformarlas a HSV, se sacan dos máscaras que se combinan mediante una operación OR y les aplico operaciones de dilatación y erosión con el fin de eliminar ruido y que la detección sea mejor y más precisa.
 
 ### Cálculo del centroide
 Una vez que se tiene la máscara binaria de la línea, se calculan los momentos geométricos, que describen cómo están distribuidos los píxeles blancos (los pertenecientes a la línea). Si hay sufientes píxeles blancos, es decir, el área de la zona blanca es diferente de 0 se calcula el centroide de la linea que irá marcado con un círculo verde, este representa el centro de la línea detectada en la imagen.
@@ -51,14 +51,14 @@ En esta práctica, Kp ajusta cómo de fuerte debe girar según qué tan lejos es
 
 ![](https://jderobot.github.io/RoboticsAcademy/assets/images/exercises/follow_line/PID.png)
 
-Para esta práctica he utilizado un control PD, es decir, solo las partes Proporcional y Derivativa, ya que es suficiente para tareas de seguimiento de líneas, donde el error debe corregirse rápido y suavemente sin necesidad de acumular valores pasados.
+Para esta práctica se utiliza un control PD, es decir, solo las partes Proporcional y Derivativa, ya que es suficiente para tareas de seguimiento de líneas, donde el error debe corregirse rápido y suavemente sin necesidad de acumular valores pasados.
 
 Además, la velocidad lineal v se ajusta dinámicamente según el tamaño del error, si el error es pequeño, la velocidad es más alta. En cambio si es muy grande la velocidad será más baja para poder corregir mejor la trayectoria y evitar que el coche se salga de la linea.
 
 ## Controladores
-En esta práctica he implementado dos controladores PD con diferentes constantes de control. El sistema de control se basa en el cálculo del error entre el centro de la imagen y el centroide de la línea roja detectada, este error indica cuánto debe girar el robot para mantenerse sobre la trayectoria, es decir, cuánto se ha desviado del centro de la linea roja. Dependiendo del tamaño del error, el comportamiento del robot varía, y es ahí donde se aplica un controlador u otro.
+En esta práctica se implementan dos controladores PD con diferentes constantes de control. El sistema de control se basa en el cálculo del error entre el centro de la imagen y el centroide de la línea roja detectada, este error indica cuánto debe girar el coche para mantenerse sobre la trayectoria, es decir, cuánto se ha desviado del centro de la linea roja. Dependiendo del tamaño del error, el comportamiento del coche varía, y es ahí donde se aplica un controlador u otro.
 
-* Controlador lineal: Cuando el error es pequeño, significa que el robot está bien alineado con la línea y se seguramente esté en una zona recta o en una curva ligera. En este caso, se aplica un controlador PD lineal, con constantes más suaves (Kp_lineal y Kd_lineal), que permiten mantener un movimiento estable y rápido, evitando correcciones bruscas. De manera que le da al coche más velocidad y fluidez en los tramos rectos, optimizando el tiempo de recorrido.
+* Controlador lineal: Cuando el error es pequeño, significa que el coche está bien alineado con la línea y se seguramente esté en una zona recta o en una curva ligera. En este caso, se aplica un controlador PD lineal, con constantes más suaves (Kp_lineal y Kd_lineal), que permiten mantener un movimiento estable y rápido, evitando correcciones bruscas. De manera que le da al coche más velocidad y fluidez en los tramos rectos, optimizando el tiempo de recorrido.
 
 * Controlador angular: Cuando el error es grande, es porque el coche se encuentra desalineado respecto al centro de la línea posiblemente porque esté en una curva pronunciada. En esta situación, se utiliza un controlador PD angular, con valores más altos de Kp_angular y Kd_angular, que permiten realizar giros más bruscos y precisos para corregir la desviación lo más rápido posible.
 
@@ -71,8 +71,8 @@ Como se observa en la parte de abajo del vídeo, el Real Time Factor (RTF) se ma
 
 El RTF indica la relación entre el tiempo real y el tiempo de simulación. Un valor de 1 implicaría que el simulador se ejecuta en tiempo real, mientras que un valor inferior a 1 muestra que el proceso se está ejecutando más lentamente.
 
-En este caso, si el vehículo completa el recorrido en torno a 140 segundos según el simulador, para estimar el tiempo real equivalente se debe multiplicar ese valor por el RTF. Así, el tiempo real sería aproximadamente: 140×0.5= 70 segundos
-Lo que representa una ejecución más rápida en condiciones reales que la mostrada en la simulación. Además he podido observar que el tiempo de simulación se ve afectado si está en uso la grabadora de pantalla, haciendo que sea mayor.
+En este caso, si el coche completa el recorrido en torno a 140 segundos según el simulador, para estimar el tiempo real equivalente se debe multiplicar ese valor por el RTF. Así, el tiempo real sería aproximadamente: `140×0.5= 70 segundos`
+Lo que representa una ejecución más rápida en condiciones reales que la mostrada en la simulación. Además he podido observar que el tiempo de simulación aí como el RTF se ven ralentizados si está en uso la grabadora de pantalla.
 
 Otro punto a tener en cuenta es que si el RTF cambia y se sitúa en valores cercanos a 1 la simulación podría variar afectando a las oscilaciones la manera de control del sistema.
 
