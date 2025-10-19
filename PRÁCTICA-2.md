@@ -26,7 +26,7 @@ He aplicado dos rangos de color para poder abarcar todo el espectro del color ro
 Después de transformarlas a HSV, saco dos máscaras que se combinan mediante una operación OR y les aplico operaciones de dilatación y erosión con el fin de eliminar ruido y que la detección sea mejor y más precisa.
 
 ### Cálculo del centroide
-Una vez que se tiene la máscara binaria de la línea, se calculan los momentos geométricos, que describen cómo están distribuidos los píxeles blancos (los pertenecientes a la línea). Si hay sufientes píxeles blancos, es decir, el área de la zona blanca es diferente de 0 calculo el centroide de la linea que irá marcado con un círculo verde, este representa el centro de la línea detectada en la imagen.
+Una vez que se tiene la máscara binaria de la línea, se calculan los momentos geométricos, que describen cómo están distribuidos los píxeles blancos (los pertenecientes a la línea). Si hay sufientes píxeles blancos, es decir, el área de la zona blanca es diferente de 0 se calcula el centroide de la linea que irá marcado con un círculo verde, este representa el centro de la línea detectada en la imagen.
 
 ### Cálculo del error
 El error es la diferencia horizontal que hay entre el centro de la imagen y el centroide calculado. 
@@ -37,13 +37,13 @@ Si el centroide está a la derecha (error negativo) → el robot gira hacia la d
 
 El controlador busca mantener una variable dentro de un valor deseado, ajustando continuamente la salida del sistema en función del error entre lo que se quiere y lo que realmente ocurre. Es decir, busca corregir la diferencia (error) entre una entrada y una salida.
 
-En esta práctica, el robot intenta mantener el centroide de la línea roja alineado con el centro de la imagen. Para que el robot corrija su trayectoria de manera suave, se ha aplicado un controlador PD que ajusta la velocidad angular w en función del error actual y su cambio en el tiempo (derivada del error): `w=Kp⋅error+Kd⋅(error−last_error)`​
+En esta práctica, se intenta mantener el centroide de la línea roja alineado con el centro de la imagen. Para que el coche corrija su trayectoria de manera suave, se aplica un controlador PD que ajusta la velocidad angular w en función del error actual y su cambio en el tiempo (derivada del error): `w=Kp⋅error+Kd⋅(error−last_error)`​
 
 * Control Proporcional (P): Reacciona directamente al tamaño del error. Cuanto mayor sea el error, mayor será la corrección aplicada. Si Kp es muy alta, el sistema reacciona rápido pero puede oscilar y si es muy baja, la respuesta será lenta y el sistema tardará en corregirse.
 En esta práctica, Kp ajusta cómo de fuerte debe girar según qué tan lejos esté del centro de la línea roja.
 
 
-* Control Integral (I): Corrige errores acumulados a lo largo del tiempo. Si el sistema mantiene un pequeño error constante este término lo compensa poco a poco hasta conseguir eliminarlo. En este ejercicio, no se ha usado el término integral, ya que puede causar inestabilidad cuando la imagen cambia rápidamente.
+* Control Integral (I): Corrige errores acumulados a lo largo del tiempo. Si el sistema mantiene un pequeño error constante este término lo compensa poco a poco hasta conseguir eliminarlo. En este ejercicio, no se usa el término integral, ya que puede causar inestabilidad cuando la imagen cambia rápidamente.
 
 
 * Control Derivativo (D): Predice cómo evolucionará el error y suaviza la respuesta del sistema. Si el error cambia muy rápido, el término derivativo actúa para frenar la corrección y evitar sobreoscilaciones. En este caso, Kd sirve para que los giros sean más suaves y evitar así movimientos bruscos cuando el centroide cambia de posición rápidamente.
@@ -51,12 +51,12 @@ En esta práctica, Kp ajusta cómo de fuerte debe girar según qué tan lejos es
 
 ![](https://jderobot.github.io/RoboticsAcademy/assets/images/exercises/follow_line/PID.png)
 
-Para esta práctica se ha utilizado un control PD, es decir, solo las partes Proporcional y Derivativa, ya que es suficiente para tareas de seguimiento de líneas, donde el error debe corregirse rápido y suavemente sin necesidad de acumular valores pasados.
+Para esta práctica he utilizado un control PD, es decir, solo las partes Proporcional y Derivativa, ya que es suficiente para tareas de seguimiento de líneas, donde el error debe corregirse rápido y suavemente sin necesidad de acumular valores pasados.
 
 Además, la velocidad lineal v se ajusta dinámicamente según el tamaño del error, si el error es pequeño, la velocidad es más alta. En cambio si es muy grande la velocidad será más baja para poder corregir mejor la trayectoria y evitar que el coche se salga de la linea.
 
 ## Controladores
-En esta práctica se han implementado dos controladores PD con diferentes constantes de control. El sistema de control se basa en el cálculo del error entre el centro de la imagen y el centroide de la línea roja detectada, este error indica cuánto debe girar el robot para mantenerse sobre la trayectoria, es decir, cuánto se ha desviado del centro de la linea roja. Dependiendo del tamaño del error, el comportamiento del robot varía, y es ahí donde se aplica un controlador u otro.
+En esta práctica he implementado dos controladores PD con diferentes constantes de control. El sistema de control se basa en el cálculo del error entre el centro de la imagen y el centroide de la línea roja detectada, este error indica cuánto debe girar el robot para mantenerse sobre la trayectoria, es decir, cuánto se ha desviado del centro de la linea roja. Dependiendo del tamaño del error, el comportamiento del robot varía, y es ahí donde se aplica un controlador u otro.
 
 * Controlador lineal: Cuando el error es pequeño, significa que el robot está bien alineado con la línea y se seguramente esté en una zona recta o en una curva ligera. En este caso, se aplica un controlador PD lineal, con constantes más suaves (Kp_lineal y Kd_lineal), que permiten mantener un movimiento estable y rápido, evitando correcciones bruscas. De manera que le da al coche más velocidad y fluidez en los tramos rectos, optimizando el tiempo de recorrido.
 
