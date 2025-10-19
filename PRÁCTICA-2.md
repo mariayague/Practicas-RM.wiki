@@ -1,5 +1,5 @@
 # Práctica 2: Visual Follow Line
-El objetivo de esta práctica es diseñar un PID de manera que un coche de Formula1 sea capaz de completar un circuito en el menor tiempo posible siguiendo la linea roja con las menores oscilaciones posibles.
+El objetivo de esta práctica es diseñar un PID de manera que un coche de Formula1 sea capaz de completar un circuito en el menor tiempo posible siguiendo la linea roja con las menores oscilaciones.
 
 ## Librerías
 * Frequency: Utilizada para regular la frecuencia de ejecución del programa con un número de Hz específicos.
@@ -12,7 +12,14 @@ He implementado dos controladores PD, uno para las curvas y otro par las rectas 
 
 ## Algoritmo
 ### Filtrado del color rojo
-Detecta los píxeles rojos de la linea que debe seguir. Para esto, se convierte la imagen que captura a HSV para que sea más fácil trabajar con ella y separar los colores. He aplicado dos rangos de color para poder abarcar todo el espectro del color rojo ya que el rojo se encuentra en ambos extremos del rango de la matriz H en HSV.
+Detecta los píxeles rojos de la linea que debe seguir. Para esto, se convierte la imagen que captura a HSV para que sea más fácil trabajar con ella y separar los colores. 
+* Hue (Tono): indica el tipo de color (rojo, verde, azul, etc.) y se mide en grados sobre una rueda de color. Va de 0 a 180.
+* Saturation (Saturación): mide la intensidad o pureza del color. Un valor bajo indica colores apagados o grises, y un valor alto significa colores más vivos. Su rango es 0 a 255.
+* Value (Valor o brillo): representa la luminosidad del color, es decir, qué tan claro u oscuro es. También va de 0 a 255.
+
+A diferencia del modelo RGB, donde los tres canales (rojo, verde y azul) dependen mucho de la luz, en HSV el tono del color (H) se mantiene más estable aunque cambie la iluminación. Por eso, HSV es mejor para detectar colores en aplicaciones de visión artificial, como el seguimiento de líneas o el reconocimiento de objetos.
+
+He aplicado dos rangos de color para poder abarcar todo el espectro del color rojo ya que este se encuentra en ambos extremos del rango de la matriz H en HSV.
 
 <img width="550" height="304" alt="HSV-color-space-and-RGB-color-transformation" src="https://github.com/user-attachments/assets/2e55a914-8ac9-4fa3-8434-838fb1b19fb9" />
 
