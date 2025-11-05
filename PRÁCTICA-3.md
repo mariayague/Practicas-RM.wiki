@@ -18,10 +18,11 @@ En esta práctica, el objetivo es implementar la lógica del algoritmo VFF, inte
 Para obtener el vector atractivo hacia el objetivo, saco las coordenadas del robot y del objetivo respecto al sistema absoluto. Después haciendo uso de la función `absolute2relative` paso estas coordenadas al sistema relativo del robot, de manera que este estará "mirando" hacia el obstáculo. Además, he limitado la magnitud del vector para evitar que la fuerza sea excesiva.
 
 ### Vector repulsivo
-En el caso del vector repulsivo, leo los datos del laser, este devuelve un array con 180 mediciones que son las distancias que detecta. Para tener solo en cuenta lo que tiene el robot delante y cerrar un poco su campo de visión limito ese campo de visión a 140º, por lo que el array de medidas detectadas irá desde los 20º a los 160º. Dentro de ese rango de 140 mediciones extraigo la media de las 20 más pequeñas, es decir. Una vez tengo estas medidas, extraigo sus índices del array lo que me indicará su ángulo en grados sexagesimales que posteriormente convertiré a polares.
+En el caso del vector repulsivo, leo los datos del láser, este devuelve un array con 180 mediciones que son las distancias que detecta. Para tener solo en cuenta lo que tiene el robot delante y cerrar un poco su campo de visión limito ese campo a 140º, por lo que el array de medidas detectadas irá desde los 20º a los 160º. Dentro de ese rango de 140 mediciones extraigo la media de las 20 más pequeñas. Una vez tengo estas medidas, extraigo sus índices del array lo que me indicará su ángulo en grados sexagesimales que posteriormente convertiré a polares.
 
 Como el vector que quiero es el repulsivo al objeto tengo que sumarle 180º al obtenido anteriormente, como el robot inicia en -90º solo hay que sumarle 90º o pi/2 radianes y calculo el modulo del vector que es inversamente proporcional a la distancia obtenida ya que si estoy muy cerca del objeto quiero que el vector repulsivo sea más grande para que el robot se aleje y no chocar. 
-Por último saco las coordenadas x, y multiplicando el módulo por el coseno y seno del ángulo respectivamente. Además, estas son multiplicadas por un factor que es mayor cuanto más defrente tengo el obstáculo de manera que el robot tenga un vector repulsivo más grande y lo esquive mejor.
+
+Por último, saco las coordenadas `x, y` multiplicando el módulo por el coseno y seno del ángulo respectivamente. Además, estas son multiplicadas por un factor que es mayor cuanto más enfrente tengo el obstáculo de manera que el robot tenga un vector repulsivo más grande y lo esquive mejor.
 
 ### Vector resultante
 Para el vector resultante los vectores atractivo y repulsivo se combinan con pesos (alpha y beta) siguiendo la siguiente fórmula `V_resultante = alpha*V_atractiva + beta*V_repulsiva`. En este caso alpha y beta han sido regulados de manera experimental teniendo en cuenta lo siguiente:
@@ -32,17 +33,17 @@ Para el vector resultante los vectores atractivo y repulsivo se combinan con pes
 El resultado es un vector que indica hacia dónde debe moverse el robot en ese instante.
 
 ### Establecer velocidades
-- **Velocidad lineal:** se regula según la distancia que hay al obstaculo.
-* Cuanto más cerca esté de los obstáculos, más pequeño debe ser v
+**Velocidad lineal:** se regula según la distancia que hay al obstaculo.
+* Cuanto más cerca esté de los obstáculos, más pequeño debe ser v.
 * Cuanto más libre esté el entorno, más rápido puede avanzar el robot.
 
 En el cálculo de la velocidad lienal he usado una función sigmoidal que permite regular la velocidad evitando cambios bruscos y mantiene esta velocidad dentro de unos límites permitiendo un mejor control sobre el sistema. 
 
-Para sacar la medida en la que se considera que hay algún "peligro" he multiplicado el módulo del vector repulsivo (magnitud del vector repulsivo, es decir, una medida de cuánta fuerza está ejerciendo el entorno sobre el robot para que se aparte de los obstáculos) por kw que se usa para escalar el valor.
+Para sacar la medida en la que se considera que hay algún "peligro" he multiplicado el módulo del vector repulsivo (magnitud del vector repulsivo, es decir, una medida de cuánta fuerza está ejerciendo el entorno sobre el robot para que se aparte de los obstáculos) por `kw` que se usa para escalar el valor.
 Cuanto más grande sea el módulo del vector repulsivo, más rodeado o más cerca de obstáculos está el robot entonces esa zona de "peligro" crece.
 
 
-- **Velocidad angular:** indica cuánto debe girar el robot para orientarse en la dirección del vector resultante.
+**Velocidad angular:** indica cuánto debe girar el robot para orientarse en la dirección del vector resultante.
 Primero se obtiene el ángulo del vector con `atan2`, ajustando 90° para corregir el desfase entre ejes. Luego se convierte ese ángulo a radianes y se multiplica por la ganancia `kw` para escalar la velocidad. Por último, se invierte el signo para corregir el sentido del giro.
 
 ## Vídeo implementación
