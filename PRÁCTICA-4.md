@@ -1,6 +1,7 @@
 # Práctica 4: Global Navigation using TeleTaxi
 El objetivo de esta práctica es implementar la lógica de un algoritmo de Planificación de Ruta de Gradiente (GPP). Una vez seleccionado un destino, este algoritmo busca el camino más corto hacia él, evitando chocar con los obstáculos. Con esto, es posible que el robot vaya al destino marcado de forma autónoma y siga el camino más corto.
 
+
 ## API de robot
 * `WebGUI.showNumpy(numpy)`: muestra el campo de planificación de la ruta de gradiente en la interfaz de usuario. Representa los valores del campo que se han asignado a la matriz pasada como parámetro. Acepta como entrada una matriz numpy uint8 bidimensional cuyos valores pueden variar de 0 a 255 (escala de grises). Para tener una cuadrícula con la misma resolución que el mapa, la matriz debe ser de 400x400.
 
@@ -52,6 +53,16 @@ La navegación utiliza un seguimiento sencillo de la ruta: el coche elige un pun
 https://github.com/user-attachments/assets/089be2db-9dfe-4b72-982a-a5730ccbb18e
 
 https://github.com/user-attachments/assets/ad90dbd0-202a-4013-a530-3b4a26b58240
+
+* Vídeo doble destino
+
+https://github.com/user-attachments/assets/7ebd05db-557f-4a21-9ce7-6e0a16c71b31
+
+* Vídeo destino lejano
+
+https://github.com/user-attachments/assets/9fc44241-55d5-4fbc-b228-322e961ad576
+
+
 
 
 
