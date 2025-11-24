@@ -27,7 +27,7 @@ Video expansión del mapa:
 https://github.com/user-attachments/assets/2e86b1ab-2c3d-47cd-a64a-632cd760bdad
 
 ## Penalización muros
-Una vez calculado el mapa de costes y este se ha expandido se añade una penalización a las celdas adyacentes a obstáculos. Para conseguir esto, se calculado un mapa que añade un coste extra a modo de penalización a esas celdas que sean adyacentes a celdas de color negro, es decir, tienen valor de 0. Con esto se consigue un mapa que bordea las carreteras con un linea más blanca que es la penalización que sumaré al coste que ya tiene la celda.
+Una vez calculado el mapa de costes y este se ha expandido se añade una penalización a las celdas adyacentes a obstáculos. Para conseguir esto, se calcula un mapa que añade un coste extra a modo de penalización a esas celdas que sean adyacentes a celdas de color negro, es decir, tienen valor de 0. Con esto se consigue un mapa que bordea las carreteras con un linea más blanca que es la penalización que se suma al coste que ya tiene la celda.
 Esta técnica es útil para evitar chocar con los obstáculos ya que las celdas adyacentes a estos tendrán un coste notablemente mayor y a la hora de planificar la ruta en la medida de lo posible no serán visitadas. También ayuda a que el robot vaya lo más centrado posible por las carreteras.
 Así se crea una especie de zona de repulsión que desincentiva que el robot circule pegado a las paredes, empujándolo de forma natural hacia zonas más amplias y seguras. Este coste inflado se suma al campo de costes original, de forma que la ruta óptima resultante no solo minimiza la distancia, sino también el riesgo de acercarse demasiado a los límites del entorno.
 
