@@ -39,12 +39,9 @@ La construcción del mapa se realiza mediante una Rejilla de Ocupación (Occupan
 
 
 * Valores de la Rejilla:
-
-        Gris (127): Espacio desconocido (valor inicial).
-
-        Blanco (255): Espacio libre (FREE).
-
-        Negro (0): Obstáculo u ocupado (OCCUPIED).
+    * Gris (127): Espacio desconocido (valor inicial).
+    * Blanco (255): Espacio libre (FREE).
+    * Negro (0): Obstáculo u ocupado (OCCUPIED).
 
 * Proceso de Actualización: Para cada haz del láser, se calcula la posición absoluta del robot y el ángulo de incidencia: Se calcula la distancia detectada por el láser. Se itera paso a paso (cada 1 cm) desde la posición del robot hasta el punto de impacto. Todas las celdas intermedias atravesadas por el rayo se marcan como BLANCO (255), ya que el láser ha podido pasar a través de ellas sin chocar.
 
