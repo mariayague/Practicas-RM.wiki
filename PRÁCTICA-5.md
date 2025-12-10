@@ -87,10 +87,15 @@ He probrado los siguientes algoritmos de navegación:
 https://github.com/user-attachments/assets/d9c97861-899d-428d-9c4b-a6fe47db850b
 
 
+https://github.com/user-attachments/assets/8076766f-90e6-41da-a19c-832a8ed04ee2
+
+
+
 
 * **Aletario entre 90º y -90º**: Una navegación basada en dos estados (`FORWARD` y `TURN`), el robot avanza recto hasta que detecta un obstáculo a menos de 1 metro entonces gira aleatoriamente hacia la derecha o hacia la izquierda.
 
 <img width="673" height="486" alt="random90" src="https://github.com/user-attachments/assets/a18b7f54-4db6-46f7-a1d0-6f10e427a631" />
+
 
 
 
@@ -116,7 +121,7 @@ https://github.com/user-attachments/assets/d9c97861-899d-428d-9c4b-a6fe47db850b
 <img width="473" height="286" alt="image" src="https://github.com/user-attachments/assets/13a5a5de-4467-49c1-b8a6-c1ee6930399c" />
 
 ## Posibles mejoras
-Para una mejor localización se podría implementar una solución SLAM, que corrija la posición del robot usando las referencias del entorno usando sus sensores en lugar de confiar en la odometría ya que se ha comprobado que puede añadir mucho ruido. 
+Para una mejor localización se podría implementar una solución SLAM, que corrija la posición del robot usando sus sensores en lugar de confiar en la odometría ya que se ha comprobado que puede añadir mucho ruido. 
 El algoritmo podría mejorarse sustituyendo los cáculos del trazado de rayos por operaciones vectoriales utilizando la librería `NumPy`, reduciendo el tiempo de cálculo y haciendo el algoritmo más óptimo. 
 
 ## Problemas
