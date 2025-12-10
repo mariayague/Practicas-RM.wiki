@@ -49,10 +49,25 @@ La construcción del mapa se realiza mediante una Rejilla de Ocupación (Occupan
 
 * Conversión de Coordenadas: Se utiliza la función WebGUI.poseToMap para transformar las coordenadas del mundo físico (metros) a índices de la matriz de imagen (píxeles), permitiendo visualizar el mapa en tiempo real en la interfaz.
 
-## Video implementación
+## Implementaciones
+He probrado los siguientes algoritmos de navegación:
+
+* Zig-zag: Se obtiene una navegación bastante buena y mapea bien el almacén.
+
+<img width="1673" height="1186" alt="horizontal-izq" src="https://github.com/user-attachments/assets/da86800e-c1ca-42b0-aea1-5694fab52efc" />
+<img width="1673" height="1186" alt="horizontal-vert" src="https://github.com/user-attachments/assets/6c192331-082a-4a64-a928-ad805a196072" />
+
 
 https://github.com/user-attachments/assets/d9c97861-899d-428d-9c4b-a6fe47db850b
 
+* Aletario entre 90º y -90º: Una navegación basada en dos estados (`FORWARD` y `TURN`), el robot avanza recto hasta que detecta un obstáculo a menos de 1 metro entonces gira aleatoriamente hacia la derecha o hacia la izquierda.
+
+<img width="1299" height="1049" alt="random90" src="https://github.com/user-attachments/assets/a18b7f54-4db6-46f7-a1d0-6f10e427a631" />
+
+ (video linux)
+
+* Aleatorio: Una navegación basada en dos estados también (`FORWARD` y `TURN`), el robot avanza recto hasta que detecta un obstáculo a menos de 1 metro entonces gira un ángulo aleatorio. Esto no es una buena técnica ya que se tarda mucho en mapear todo el almacén y además pasa por zonas ya conocidas lo que es poco óptimo.
+<img width="1570" height="662" alt="random" src="https://github.com/user-attachments/assets/301df58b-ada0-47e7-936e-249c17c4c73c" />
 
 
 ## Problemas
