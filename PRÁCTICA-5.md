@@ -27,7 +27,7 @@ Para la navegación del robot se utiliza un algoritmo de Planificación de Cober
 
 * **Orientación inicial** (`STATE_TURN_LEFT_1`): Al iniciar, el robot gira 90º.
 
-* **Barrido Lineal** (`STATE_FORWARD` / `STATE_FORWARD_NEXT`): El robot avanza en línea recta a una velocidad constante (`FORWARD_V`). Monitorea el sensor láser constántemente así si detecta una distancia menor a `OBSTACLE_THRESHOLD`, detiene el robot y pasa a hacer el cambio de dirección (maniobra en U).
+* **Barrido lineal** (`STATE_FORWARD` / `STATE_FORWARD_NEXT`): El robot avanza en línea recta a una velocidad constante (`FORWARD_V`). Monitorea el sensor láser constántemente así si detecta una distancia menor a `OBSTACLE_THRESHOLD`, detiene el robot y pasa a hacer el cambio de dirección (maniobra en U).
 
 * **Maniobra en U:** El robot ejecuta una secuencia de tres pasos para cambiar de carril: 
     * Giro de 90º: Gira hacia la dirección del siguiente carril (`STATE_TURN_`). 
@@ -43,7 +43,7 @@ Se utiliza un controlador proporcional (P-Controller) para los giros, minimizand
 La construcción del mapa se realiza mediante una Rejilla de Ocupación (Occupancy Grid Map). El entorno se discretiza en una matriz de celdas (MAP_HEIGHT x MAP_WIDTH), donde cada celda representa una coordenada del mundo real convertida a índices de matriz.
 
 
-* Valores de la Rejilla:
+* Valores de la rejilla:
     * Gris (127): Espacio desconocido (valor inicial).
     * Blanco (255): Espacio libre (FREE).
     * Negro (0): Obstáculo u ocupado (OCCUPIED).
