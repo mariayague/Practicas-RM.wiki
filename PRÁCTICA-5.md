@@ -102,8 +102,15 @@ https://github.com/user-attachments/assets/d9c97861-899d-428d-9c4b-a6fe47db850b
 
 ## Odometría
 **ODOM 1: **
+<img width="673" height="486" alt="image" src="https://github.com/user-attachments/assets/2036bb11-c122-43c3-87b3-fd3b5fc6735d" />
+
+
 **ODOM 2: **
+<img width="673" height="486" alt="image" src="https://github.com/user-attachments/assets/d38667fc-055e-470b-a774-40a0d2d04857" />
+
+
 **ODOM 3: **
+<img width="673" height="486" alt="image" src="https://github.com/user-attachments/assets/13a5a5de-4467-49c1-b8a6-c1ee6930399c" />
 
 ## Posibles mejoras
 Para una mejor localización se podría implementar una solución SLAM, que corrija la posición del robot usando las referencias del entorno usando sus sensores en lugar de confiar en la odometría ya que se ha comprobado que puede añadir mucho ruido. 
