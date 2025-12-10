@@ -87,16 +87,13 @@ He probrado los siguientes algoritmos de navegación:
 https://github.com/user-attachments/assets/d9c97861-899d-428d-9c4b-a6fe47db850b
 
 
-https://github.com/user-attachments/assets/8076766f-90e6-41da-a19c-832a8ed04ee2
-
-
 
 
 * **Aletario entre 90º y -90º**: Una navegación basada en dos estados (`FORWARD` y `TURN`), el robot avanza recto hasta que detecta un obstáculo a menos de 1 metro entonces gira aleatoriamente hacia la derecha o hacia la izquierda.
 
 <img width="673" height="486" alt="random90" src="https://github.com/user-attachments/assets/a18b7f54-4db6-46f7-a1d0-6f10e427a631" />
 
-
+https://github.com/user-attachments/assets/8076766f-90e6-41da-a19c-832a8ed04ee2
 
 
 
