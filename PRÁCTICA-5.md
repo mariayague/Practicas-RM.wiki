@@ -123,6 +123,7 @@ El algoritmo podría mejorarse sustituyendo los cáculos del trazado de rayos po
 
 ## Problemas
 A pesar de que el algoritmo de navegación y mapeado son correctos el error acumulativo en la estimación de la posición provoca que, después de algunos giros y desplazamientos, las nuevas lecturas del láser no coincidan perfectamente con el mapa, generando paredes dobles o borrosas, estos efectos se ven aumentados al utilizar `HAL.getOdom2()` y `HAL.getOdom3()`. 
+Además, en ocasiones el Real Time Factor (RTF) era demasiado pequeño lo que dificultaba ajustar el comportamiento del robot.
 
 ## Conclusiones
 Esta práctica permite comprobar la eficacia de métodos probabilísticos (Bayes, en este caso) en la construcción de mapas. La implementación del filtro de Bayes es muy importante para generar un buen mapa capaz de filtrar el ruido y diferenciar claramente entre espacio libre y obstáculos a medida que se acumula evidencia. Además, se ha comprobado que un algoritmo de navegación determinista, como el barrido en zig-zag mediante una Máquina de Estados, es mejor que los algoritmos de movimiento aleatorio en cuanto a la eficiencia de cobertura y tiempo de ejecución, garantizando una exploración de la totalidad del almacén.
