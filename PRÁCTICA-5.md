@@ -55,6 +55,7 @@ La construcción del mapa se realiza mediante una Rejilla de Ocupación (Occupan
 Para poder convertir las coordenadas se utiliza la función `WebGUI.poseToMap` para transformar las coordenadas del mundo físico a índices de la matriz de imagen, de manera que permite visualizar el mapa en tiempo real en la interfaz.
 
 Video probando el láser y como ir actualizando el mapa:
+
 https://github.com/user-attachments/assets/920963e7-f022-40d2-81c8-058f8e1241bf
 
 
