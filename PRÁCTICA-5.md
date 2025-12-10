@@ -18,23 +18,28 @@ El objetivo de esta práctica es desarrollar un algoritmo de navegación que per
 * `WebGUI.poseToMap(x, y, yaw)`: convierte una posición del sistema de coordenadas del mundo de gazebo a un píxel de mapa.
 * `WebGUI.setUserMap(map)`: muestra el mapa construido por el usuario en la interfaz de usuario. Representa los valores del campo que se han asignado a la matriz pasada como parámetro. Acepta como entrada una matriz numpy uint8 bidimensional cuyos valores pueden variar de 0 a 255 (escala de grises). La matriz debe tener 970 píxeles de alto y 1500 píxeles de ancho.
 
+
 ## Navegación
-El robot utiliza un algoritmo de Planificación de Cobertura (Coverage Path Planning) basado en una Máquina de Estados Finitos (FSM). El objetivo es recorrer el entorno desconocido realizando un barrido en "zigzag" para cubrir la mayor área posible.
-Funcionamiento de la FSM:
 
-* Orientación Inicial (STATE_TURN_LEFT_1): Al iniciar, el robot realiza un giro de 90º para alinearse con el eje de barrido deseado (generalmente Norte/Vertical).
+Para la navegación del robot se utiliza un algoritmo de Planificación de Cobertura (Coverage Path Planning) basado en una Máquina de Estados Finitos (FSM). El objetivo es recorrer el almacén utilizando un algoritmo en zig-zag.
 
-* Barrido Lineal (STATE_FORWARD / STATE_FORWARD_NEXT): El robot avanza en línea recta a una velocidad constante (FORWARD_V). Monitorea continuamente el sensor láser frontal. Si detecta un obstáculo a una distancia menor a OBSTACLE_THRESHOLD (1.2m), detiene el avance y activa la secuencia de cambio de carril.
+**ESTADOS de la FSM:**
 
-* Maniobra en U: Cuando se termina una línea de barrido, el robot ejecuta una secuencia de tres pasos para posicionarse en la siguiente línea paralela: 
-    * Giro de 90º: Gira hacia la dirección del siguiente carril (STATE_TURN_...). 
-    * Desplazamiento Lateral (STATE_FORWARD_1M): Avanza una distancia fija (1 metro) para separar las líneas de barrido. 
+* **Orientación inicial** (`STATE_TURN_LEFT_1`): Al iniciar, el robot gira 90º.
+
+* **Barrido Lineal** (`STATE_FORWARD` / `STATE_FORWARD_NEXT`): El robot avanza en línea recta a una velocidad constante (`FORWARD_V`). Monitorea el sensor láser constántemente así si detecta una distancia menor a `OBSTACLE_THRESHOLD`, detiene el robot y pasa a hacer el cambio de dirección (maniobra en U).
+
+* **Maniobra en U:** El robot ejecuta una secuencia de tres pasos para cambiar de carril: 
+    * Giro de 90º: Gira hacia la dirección del siguiente carril (`STATE_TURN_`). 
+    * Avanza recto 1 metro (`STATE_FORWARD_1M`). 
     * Giro de 90º: Vuelve a girar para quedar paralelo a la trayectoria anterior, pero en sentido opuesto.
 
-* Control de Giro: Se utiliza un controlador proporcional (P-Controller) para los giros, minimizando el error angular entre la orientación actual (odom.yaw) y el objetivo (target_yaw), asegurando giros precisos.
+
+Se utiliza un controlador proporcional (P-Controller) para los giros, minimizando el error angular entre la orientación actual (odom.yaw) y el objetivo (target_yaw), así se asegura que haya giros precisos.
 
 
 ## Dibujar mapa
+
 La construcción del mapa se realiza mediante una Rejilla de Ocupación (Occupancy Grid Map). El entorno se discretiza en una matriz de celdas (MAP_HEIGHT x MAP_WIDTH), donde cada celda representa una coordenada del mundo real convertida a índices de matriz.
 
 
@@ -43,11 +48,12 @@ La construcción del mapa se realiza mediante una Rejilla de Ocupación (Occupan
     * Blanco (255): Espacio libre (FREE).
     * Negro (0): Obstáculo u ocupado (OCCUPIED).
 
-* Proceso de Actualización: Para cada haz del láser, se calcula la posición absoluta del robot y el ángulo de incidencia: Se calcula la distancia detectada por el láser. Se itera paso a paso (cada 1 cm) desde la posición del robot hasta el punto de impacto. Todas las celdas intermedias atravesadas por el rayo se marcan como BLANCO (255), ya que el láser ha podido pasar a través de ellas sin chocar.
+* Actualización mapa, celdas libres: Para cada haz del láser, se calcula la posición absoluta del robot y el ángulo. Se calcula la distancia detectada por el láser. Se itera paso a paso (cada 1 cm) desde la posición del robot hasta el punto donde el laser ha detectado obstáculo. Todas las celdas que detecta como infinito se marcan como blanco (255). El láser es capaz de detectar objetos en un radio de 3.5 metros, por lo que esté más lejos de esa distancia es lo que marca como infinito.
 
-* Marcado de Obstáculos (Occupied Space): Se calcula la coordenada exacta (X, Y) donde el láser impactó (la punta del rayo). Esa celda específica se marca como NEGRO (0) en la matriz.
+* Actualización mapa, celdas ocupadas: Se calcula la coordenada exacta (X, Y) donde el láser impactó. Esa celda específica se marca como 0 (negro) en la matriz del mapa.
 
-* Conversión de Coordenadas: Se utiliza la función WebGUI.poseToMap para transformar las coordenadas del mundo físico (metros) a índices de la matriz de imagen (píxeles), permitiendo visualizar el mapa en tiempo real en la interfaz.
+Para poder convertir las coordenadas se utiliza la función `WebGUI.poseToMap` para transformar las coordenadas del mundo físico a índices de la matriz de imagen, de manera que permite visualizar el mapa en tiempo real en la interfaz.
+
 
 ## Implementaciones
 He probrado los siguientes algoritmos de navegación:
