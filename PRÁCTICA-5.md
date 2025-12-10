@@ -54,8 +54,10 @@ He probrado los siguientes algoritmos de navegación:
 
 * Zig-zag: Se obtiene una navegación bastante buena y mapea bien el almacén.
 
-<img width="1673" height="1186" alt="horizontal-izq" src="https://github.com/user-attachments/assets/da86800e-c1ca-42b0-aea1-5694fab52efc" />
-<img width="1673" height="1186" alt="horizontal-vert" src="https://github.com/user-attachments/assets/6c192331-082a-4a64-a928-ad805a196072" />
+<img width="1673" height="986" alt="horizontal-izq" src="https://github.com/user-attachments/assets/da86800e-c1ca-42b0-aea1-5694fab52efc" />
+
+
+<img width="1673" height="986" alt="horizontal-vert" src="https://github.com/user-attachments/assets/6c192331-082a-4a64-a928-ad805a196072" />
 
 
 https://github.com/user-attachments/assets/d9c97861-899d-428d-9c4b-a6fe47db850b
