@@ -80,6 +80,9 @@ Cuando reaparece un tag, la estimación visual corrige el error acumulado de la 
 
 ## Vídeo implementación
 
+https://github.com/user-attachments/assets/6653b892-7acc-41ef-b1b4-4f3c7980f0e3
+
+
 
 
 ## Conclusión
