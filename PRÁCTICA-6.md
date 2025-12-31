@@ -14,12 +14,11 @@ El sistema se ejecuta en un bucle continuo que combina **navegación autónoma**
 
 ### Marcadores visuales (AprilTags)
 
-Los AprilTags son marcadores fiduciales similares a códigos QR, diseñados para una detección robusta y una estimación precisa de la pose. Cada etiqueta codifica un identificador único y tiene un tamaño físico conocido.
+Los AprilTags son marcadores similares a códigos QR, diseñados para una detección robusta y una estimación precisa de la posición. Cada etiqueta codifica un identificador único y tiene un tamaño físico conocido.
 
 
 <img width="224" height="224" alt="image" src="https://github.com/user-attachments/assets/b531992f-2749-4e05-a49e-59cfa83658f7" />
 
-En este código:
 - Se utiliza la familia `tag36h11`.
 - Las posiciones y orientaciones de los tags en el mapa se cargan desde un archivo YAML (`apriltags_poses.yaml`).
 - Cada tag tiene asociada su posición `(x, y, z)` y su orientación `yaw` en el sistema de referencia global.
@@ -29,12 +28,11 @@ A partir de la imagen de la cámara, el detector devuelve:
 - El centro del marcador.
 - El identificador del tag.
 
-Estas detecciones se dibujan sobre la imagen para facilitar la depuración visual.
 
 
 ### Navegación
 
-El robot se mueve de forma autónoma mediante un comportamiento de *wander* reactivo basado en el láser:
+El robot se mueve de forma autónoma mediante un comportamiento basado en el láser:
 
 El robot utiliza un lidar para navegar de forma autónoma y segura, para ello, se ha implementado una máquina de estados: 
 
@@ -58,7 +56,7 @@ Cuando se detecta al menos un AprilTag visible, se calcula la posición del robo
 4. Con los puntos 3D del tag y sus proyecciones 2D en la imagen, OpenCV calcula:
    - `rotation_vector`: vector de rotación que expresa la orientación del tag respecto a la cámara.
    - `traslation_vector`: vector de traslación que expresa la posición del tag respecto a la cámara.
-   La norma de tvec se usa como estimación de distancia al tag.
+   La norma de `traslation_vector` se usa como estimación de distancia al tag.
 
 5. Si se detectan varios tags, se selecciona el más cercano a la cámara (el de menor norma de `traslation_vector`).
 
@@ -71,7 +69,7 @@ Cuando se detecta al menos un AprilTag visible, se calcula la posición del robo
 
 8. Se toman las componentes x y z de la traslación de cámara a tag. Estas se proyectan al sistema global usando el yaw del tag conocido en el mapa.
 
-9. Si se detecta un tag válido, la odometría previa se reinicia para evitar acumulación de error. Si no hay ningún tag visible, la pose del robot se actualiza únicamente integrando los incrementos de la odometría.
+9. Si se detecta un tag válido, la odometría previa se reinicia para evitar acumular error. Si no hay ningún tag visible, la pose del robot se actualiza únicamente integrando los incrementos de la odometría.
 
 
 ## Vídeo implementación
