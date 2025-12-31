@@ -73,25 +73,19 @@ Cuando se detecta al menos un AprilTag visible, se calcula la posición del robo
 
 9. Si se detecta un tag válido, la odometría previa se reinicia para evitar acumulación de error. Si no hay ningún tag visible, la pose del robot se actualiza únicamente integrando los incrementos de la odometría.
 
-### Odometría como fallback
-
-Si en un ciclo no se detecta ningún AprilTag:
-- La estimación de la pose se actualiza usando únicamente la diferencia de odometría respecto al instante anterior.
-- Esto permite mantener una estimación continua, aunque con acumulación de error, hasta volver a detectar un marcador.
-
-Cuando reaparece un tag, la estimación visual corrige el error acumulado de la odometría.
-
 
 ## Vídeo implementación
 
 https://github.com/user-attachments/assets/6653b892-7acc-41ef-b1b4-4f3c7980f0e3
 
 
+## Problemas
+Surgió un problema cuando los AprilTags se encontraban lejos o no se visualizaban bien, haciendo que la estimación de la pose mediante PnP fuese poco precisa generando errores en la posición y orientación del robot. Para solucionar este problema, se añadió la parte en la que se selecciona solo el tag más cercano, ya que ofrece una estimación más fiable y exacta, en caso de no detectar tag ya es cuando se utiliza la odometría. Así se consiguió tener una localización más estable y coherente.
 
 
 ## Conclusión
 
-Esta práctica demuestra cómo la localización basada en marcadores visuales permite corregir los errores acumulados de la odometría y obtener una estimación más precisa de la pose del robot. La combinación de navegación reactiva, detección de AprilTags y resolución del problema PnP proporciona un sistema de localización robusto en entornos conocidos y etiquetados.
+Esta práctica demuestra cómo la localización basada en marcadores visuales permite corregir los errores acumulados de la odometría y obtener una estimación más precisa de la pose del robot. La combinación de navegación reactiva, detección de AprilTags y resolución del problema PnP permite tener un sistema de localización robusto.
 
 
 ***
