@@ -81,6 +81,7 @@ https://github.com/user-attachments/assets/6653b892-7acc-41ef-b1b4-4f3c7980f0e3
 
 ## Problemas
 Surgió un problema cuando los AprilTags se encontraban lejos o no se visualizaban bien, haciendo que la estimación de la pose mediante PnP fuese poco precisa generando errores en la posición y orientación del robot. Para solucionar este problema, se añadió la parte en la que se selecciona solo el tag más cercano, ya que ofrece una estimación más fiable y exacta, en caso de no detectar tag ya es cuando se utiliza la odometría. Así se consiguió tener una localización más estable y coherente.
+Además, el Real Time Factor (RTF) en ocasiones era demasiado bajo lo que puede afectar a la ejecución del programa.
 
 
 ## Conclusión
