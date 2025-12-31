@@ -36,38 +36,42 @@ Estas detecciones se dibujan sobre la imagen para facilitar la depuración visua
 
 El robot se mueve de forma autónoma mediante un comportamiento de *wander* reactivo basado en el láser:
 
-- **FORWARD**: el robot avanza recto mientras no haya un obstáculo cercano.
-- **BACKWARD**: si detecta un obstáculo frontal a menos de 0.8 m, retrocede durante un tiempo fijo.
-- **TURNING**: tras retroceder, gira sobre sí mismo para cambiar de dirección.
+El robot utiliza un lidar para navegar de forma autónoma y segura, para ello, se ha implementado una máquina de estados: 
 
-Este comportamiento permite recorrer el entorno y aumentar la probabilidad de detectar marcadores visuales sin necesidad de planificación global.
+* `FORWARD`: El robot avanza en línea recta. Si detecta un AprilTag, realiza un seguimiento visual ajustando su velocidad angular para centrar el tag. Si detecta un obstáculo a menos de 1 metro, cambia al estado `TURN`.
+
+* `TURN`: El robot se detiene y gira un ángulo aleatorio (entre 60º y 120º) antes de volver a avanzar.
 
 
 ### PnP (Perspective-n-Point)
+Cuando se detecta al menos un AprilTag visible, se calcula la posición del robot resolviendo el PnP:
 
-Cuando se detecta al menos un AprilTag visible, se estima la pose del robot usando el problema **PnP**:
+1. Se definen las coordenadas 3D de las cuatro esquinas del AprilTag en su sistema de referencia (`OBJECT_POINTS`).
 
-1. **Modelo geométrico del tag**  
-   Se definen las coordenadas 3D de las cuatro esquinas del AprilTag en su propio sistema de referencia, usando el tamaño real del marcador.
+2. Para cada detección, se utilizan las esquinas del tag detectadas en la imagen (`d.corners`).
 
-2. **Puntos 2D en la imagen**  
-   Se utilizan las esquinas detectadas del tag en la imagen.
+3. Se construye una matriz intrínseca aproximada a partir del tamaño de la imagen:
+   - La distancia focal es igual al ancho de la imagen.
+   - El centro óptico está en el centro de la imagen.
+   - Se asume que no hay distorsión.
 
-3. **Matriz de la cámara**  
-   Se construye una matriz intrínseca aproximada a partir del tamaño de la imagen (focal proporcional al ancho).
+4. Con los puntos 3D del tag y sus proyecciones 2D en la imagen, OpenCV calcula:
+   - `rotation_vector`: vector de rotación que expresa la orientación del tag respecto a la cámara.
+   - `traslation_vector`: vector de traslación que expresa la posición del tag respecto a la cámara.
+   La norma de tvec se usa como estimación de distancia al tag.
 
-4. **solvePnP**  
-   OpenCV calcula:
-   - `tvec`: posición del tag respecto a la cámara.
-   - `rvec`: orientación del tag respecto a la cámara.
+5. Si se detectan varios tags, se selecciona el más cercano a la cámara (el de menor norma de `traslation_vector`).
 
-5. **Transformación al sistema global**  
-   Conociendo la pose del tag en el mapa:
-   - Se calcula la posición del robot en el sistema global aplicando una rotación según el `yaw` del tag.
-   - La orientación del robot se obtiene combinando el `yaw` del tag con la rotación estimada por PnP.
+6. A partir de `rotation_vector`, se obtiene la matriz de rotación:
+   - `rotation_tag2camera`: rotación del sistema del tag al de la cámara.
+   - Se invierte la transformación usando la traspuesta para obtener `rotation_camera2tag`.
+   - Se calcula `traslation_camera2tag`, que expresa la posición de la cámara respecto al tag.
 
-El tag seleccionado es el más cercano (el de mayor tamaño aparente), ya que proporciona una estimación más fiable.
+7. Se calcula el ángulo relativo a partir de la matriz de rotación de cámara a tag. La orientación global del robot (est_yaw) se obtiene sumando ese ángulo relativo al yaw conocido del tag en el mapa.
 
+8. Se toman las componentes x y z de la traslación de cámara a tag. Estas se proyectan al sistema global usando el yaw del tag conocido en el mapa.
+
+9. Si se detecta un tag válido, la odometría previa se reinicia para evitar acumulación de error. Si no hay ningún tag visible, la pose del robot se actualiza únicamente integrando los incrementos de la odometría.
 
 ### Odometría como fallback
 
