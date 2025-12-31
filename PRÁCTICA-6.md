@@ -5,7 +5,7 @@ El objetivo de esta práctica es estimar la posición y orientación de un robot
 En la visualización:
 - El **robot verde** representa la posición real.
 - El **robot azul** representa la posición estimada únicamente con odometría (con ruido).
-- El **robot rojo** representa la posición estimada mediante visión (y odometría como fallback).
+- El **robot rojo** representa la posición estimada mediante visión.
 
 
 ## Algoritmo
